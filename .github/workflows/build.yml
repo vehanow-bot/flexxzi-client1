@@ -1,0 +1,30 @@
+name: Build FLEXXZI jar
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Unzip source
+        run: |
+          mkdir -p work
+          unzip -q "$(ls *FIXED_SOURCE*.zip | head -1)" -d work
+      - name: Build
+        working-directory: work/FLEXXZI_CLIENT_GOD_KING/versions/1.21.11
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flexxzi-client-jar
+          path: |
+            work/FLEXXZI_CLIENT_GOD_KING/versions/1.21.11/build/libs/*.jar
+            !work/FLEXXZI_CLIENT_GOD_KING/versions/1.21.11/build/libs/*-sources.jar
