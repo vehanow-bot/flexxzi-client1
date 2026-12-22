@@ -16,15 +16,16 @@ jobs:
       - name: Unzip source
         run: |
           mkdir -p work
-          unzip -q "$(ls *FIXED_SOURCE*.zip | head -1)" -d work
+          unzip -q "$(ls *.zip | head -1)" -d work
       - name: Build
-        working-directory: work/FLEXXZI_CLIENT_GOD_KING/versions/1.21.11
         run: |
+          DIR="$(dirname "$(find work -name gradlew | head -1)")"
+          cd "$DIR"
           chmod +x gradlew
           ./gradlew build --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: flexxzi-client-jar
+          name: flexxzi-god-king-jar
           path: |
-            work/FLEXXZI_CLIENT_GOD_KING/versions/1.21.11/build/libs/*.jar
-            !work/FLEXXZI_CLIENT_GOD_KING/versions/1.21.11/build/libs/*-sources.jar
+            work/**/build/libs/*.jar
+            !work/**/build/libs/*-sources.jar
